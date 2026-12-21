@@ -1,0 +1,185 @@
+/* GENERADO por kitora/estilo/sincronizar.sh: no editar aquí, editar kitora/estilo/ */
+/* Kitora · tokens de diseño (fuente única). Ver docs/estilo-kitora/SISTEMA-DE-DISENO.md
+   Copia este archivo tal cual en cada programa (no lo edites allí: se edita aquí y se copia con kitora/estilo/sincronizar.sh).
+   Dos modos, mismos colores y formas:
+     data-kt-modo="escaparate"  web y portada del panel (neon completo)
+     data-kt-modo="taller"      dentro de los programas (mismos colores, brillos solo en lo importante)
+   Si no se pone nada, vale «taller». */
+:root {
+  /* Fondos y superficies (de más oscuro a más claro) */
+  --kt-bg: #010518;
+  --kt-surface: #060d2a;
+  --kt-card: #081334;
+  --kt-card-2: #0b2150;
+  --kt-edge: #275195;
+  --kt-edge-soft: #1a2f5e;
+
+  /* Texto (contraste sobre --kt-bg: fg 19:1, muted 12:1, dim 7:1) */
+  --kt-fg: #f7f9ff;
+  --kt-muted: #c0cdea;
+  --kt-dim: #93a6d0;
+  --kt-ink: #00122a;            /* texto sobre botón cian */
+
+  /* Marca */
+  --kt-cyan: #20f4ff;
+  --kt-cyan-2: #05c7ff;
+  --kt-blue: #2f7bff;
+  --kt-pink: #ff22c7;
+  --kt-violet: #744cff;
+  --kt-yellow: #ffd23f;         /* cápsula de la mascota */
+  --kt-green: #3ddc84;          /* bola de la K */
+
+  /* Estados */
+  --kt-ok: #3ddc84;
+  --kt-warn: #ffb020;
+  --kt-bad: #ff5c7a;
+  --kt-focus: #64faff;
+
+  /* Color de cada programa (solo para icono, etiqueta y detalle; nunca de fondo grande) */
+  --kt-p-kitclips: #ffb020;
+  --kt-p-kitaudio: #3aa7ff;
+  --kt-p-kitrec: #ff5a5f;
+  --kt-p-kitthumb: #ff6ec7;
+  --kt-p-kitdocs: #2fd389;
+  --kt-p-kitwrite: #a56bff;
+  --kt-p-kitvid: #ff8a3d;
+  --kt-p-kitrestore: #5ad1ff;
+  --kt-p-kitcourse: #ffd23f;
+
+  /* Degradados */
+  --kt-grad-primary: linear-gradient(115deg, #02faff, #05c7ff);
+  --kt-grad-card: linear-gradient(150deg, #0b2150, #050a24 77%);
+  --kt-grad-title: linear-gradient(90deg, #02faff 0%, #6f8bff 50%, #ff22c7 100%);
+  --kt-grad-page: radial-gradient(ellipse at 38% 30%, #04205c80, transparent 58%),
+                  radial-gradient(ellipse at 96% 50%, #4f005633, transparent 41%);
+
+  /* Formas */
+  --kt-r-sm: 8px;      /* chips, etiquetas */
+  --kt-r-md: 12px;     /* campos, elementos de menú */
+  --kt-r-lg: 18px;     /* tarjetas, ventanas */
+  --kt-r-pill: 999px;  /* botones */
+
+  /* Espacios (escala de 4) */
+  --kt-s1: 4px; --kt-s2: 8px; --kt-s3: 12px; --kt-s4: 16px; --kt-s5: 24px; --kt-s6: 32px; --kt-s7: 48px;
+
+  /* Tipografía */
+  --kt-font: Inter, "Segoe UI", Lato, system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --kt-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --kt-fs-xs: 13px;    /* mínimo absoluto en programas */
+  --kt-fs-sm: 14px;
+  --kt-fs-md: 15px;    /* texto base de programas */
+  --kt-fs-lg: 18px;
+  --kt-fs-h3: 20px;
+  --kt-fs-h2: 28px;
+  --kt-fs-h1: clamp(32px, 4vw, 56px);
+  --kt-fs-display: clamp(40px, 4.65vw, 78px);   /* solo portada web/panel */
+  --kt-ls-display: -0.02em;                      /* nunca menos: la maqueta usaba -0.03em y pegaba las palabras */
+  --kt-ls-title: -0.01em;
+
+  /* Brillos (se apagan o reducen según el modo) */
+  --kt-glow-cyan: 0 0 16px #00d9ff55;
+  --kt-glow-pink: 0 0 16px #ff22c755;
+  --kt-glow-card: inset 0 0 25px #0f60ff19, 0 12px 26px #0002;
+  --kt-shadow-pop: 0 18px 48px #000a;
+
+  /* Movimiento */
+  --kt-t-fast: 120ms;
+  --kt-t-med: 220ms;
+  --kt-ease: cubic-bezier(.2, .7, .2, 1);
+
+  color-scheme: dark;
+}
+
+/* Modo taller (por defecto dentro de los programas): mismos colores, sin brillos de adorno */
+:root, [data-kt-modo="taller"] {
+  --kt-glow-cyan: 0 0 0 transparent;
+  --kt-glow-pink: 0 0 0 transparent;
+  --kt-glow-card: none;
+  --kt-glow-btn: 0 0 10px #00d9ff33;   /* solo el botón principal */
+}
+
+/* Modo escaparate: web y portada del panel */
+[data-kt-modo="escaparate"] {
+  --kt-glow-cyan: 0 0 16px #00d9ff55;
+  --kt-glow-pink: 0 0 16px #ff22c755;
+  --kt-glow-card: inset 0 0 25px #0f60ff19, 0 12px 26px #0002;
+  --kt-glow-btn: 0 0 17px #00d9ff55, inset 0 1px 3px #beffff;
+}
+
+/* Quien prefiere menos movimiento (o activa «efectos reducidos» en Ajustes → data-kt-fx="off") */
+@media (prefers-reduced-motion: reduce) {
+  :root { --kt-t-fast: 0ms; --kt-t-med: 0ms; }
+}
+[data-kt-fx="off"] {
+  --kt-glow-cyan: 0 0 0 transparent; --kt-glow-pink: 0 0 0 transparent;
+  --kt-glow-card: none; --kt-glow-btn: none; --kt-t-fast: 0ms; --kt-t-med: 0ms;
+}
+/* Kitora · componentes base (usa kitora-tokens.css). Prefijo .kt- para convivir con el CSS antiguo mientras se migra.
+   Reglas: foco siempre visible, nada por debajo de 13 px, brillos solo vía variables (--kt-glow-*). */
+.kt-root { background: var(--kt-bg); color: var(--kt-fg); font: var(--kt-fs-md)/1.5 var(--kt-font); }
+[data-kt-modo="escaparate"].kt-root, [data-kt-modo="escaparate"] .kt-root { background: var(--kt-grad-page), var(--kt-bg); }
+.kt-root *, .kt-root *::before, .kt-root *::after { box-sizing: border-box; }
+
+/* Foco visible para todo lo que se puede pulsar */
+.kt-root :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--kt-focus); outline-offset: 2px;
+}
+
+/* Títulos */
+.kt-h-display { font-size: var(--kt-fs-display); font-weight: 900; line-height: 1.02; letter-spacing: var(--kt-ls-display); margin: 0; }
+.kt-h1 { font-size: var(--kt-fs-h1); font-weight: 800; line-height: 1.1; letter-spacing: var(--kt-ls-title); margin: 0; }
+.kt-h2 { font-size: var(--kt-fs-h2); font-weight: 800; line-height: 1.15; letter-spacing: var(--kt-ls-title); margin: 0; }
+.kt-h3 { font-size: var(--kt-fs-h3); font-weight: 700; line-height: 1.25; margin: 0; }
+.kt-title-grad { background: var(--kt-grad-title); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kt-muted { color: var(--kt-muted); } .kt-dim { color: var(--kt-dim); } .kt-small { font-size: var(--kt-fs-xs); }
+
+/* Botones */
+.kt-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--kt-s2); min-height: 38px;
+  padding: 8px 18px; border-radius: var(--kt-r-pill); border: 1px solid var(--kt-edge); background: var(--kt-card);
+  color: var(--kt-fg); font: 600 var(--kt-fs-sm)/1 var(--kt-font); cursor: pointer;
+  transition: background var(--kt-t-fast) var(--kt-ease), border-color var(--kt-t-fast) var(--kt-ease), filter var(--kt-t-fast) var(--kt-ease); }
+.kt-btn:hover:not(:disabled) { border-color: var(--kt-cyan); background: var(--kt-card-2); }
+.kt-btn:disabled, .kt-btn[aria-disabled="true"] { opacity: .5; cursor: default; }
+.kt-btn--primary { background: var(--kt-grad-primary); border-color: transparent; color: var(--kt-ink); font-weight: 800; box-shadow: var(--kt-glow-btn); }
+.kt-btn--primary:hover:not(:disabled) { background: var(--kt-grad-primary); filter: brightness(1.12); }
+.kt-btn--ghost { background: transparent; }
+.kt-btn--danger { border-color: var(--kt-bad); color: var(--kt-bad); }
+.kt-btn--sm { min-height: 32px; padding: 6px 12px; font-size: var(--kt-fs-xs); }
+
+/* Tarjetas y ventanas */
+.kt-card { background: var(--kt-grad-card); border: 1px solid var(--kt-edge); border-radius: var(--kt-r-lg); padding: var(--kt-s4); box-shadow: var(--kt-glow-card); }
+.kt-card--flat { background: var(--kt-card); box-shadow: none; }
+.kt-dialog { background: var(--kt-card); border: 1px solid var(--kt-edge); border-radius: var(--kt-r-lg); box-shadow: var(--kt-shadow-pop); color: var(--kt-fg); }
+
+/* Campos */
+.kt-input { width: 100%; min-height: 38px; padding: 8px 12px; background: var(--kt-surface); color: var(--kt-fg);
+  border: 1px solid var(--kt-edge-soft); border-radius: var(--kt-r-md); font: inherit; }
+.kt-input::placeholder { color: var(--kt-dim); }
+.kt-input:hover { border-color: var(--kt-edge); }
+.kt-input:focus-visible { border-color: var(--kt-focus); }
+
+/* Menú lateral */
+.kt-nav { display: flex; flex-direction: column; gap: 2px; }
+.kt-nav a, .kt-nav button { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: var(--kt-r-md);
+  border: 1px solid transparent; background: none; color: var(--kt-muted); font: 600 var(--kt-fs-sm)/1.2 var(--kt-font); text-align: left; cursor: pointer; text-decoration: none; }
+.kt-nav a:hover, .kt-nav button:hover { color: var(--kt-fg); background: #0a4fff22; }
+.kt-nav [aria-current="page"], .kt-nav .is-active { color: var(--kt-fg); background: linear-gradient(115deg, #009dff66, #0a4fff33); border-color: var(--kt-cyan-2); box-shadow: var(--kt-glow-cyan); }
+
+/* Etiquetas, insignias, barra de progreso */
+.kt-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: var(--kt-r-sm); border: 1px solid var(--kt-edge); font-size: var(--kt-fs-xs); color: var(--kt-muted); }
+.kt-chip--ok { color: var(--kt-ok); border-color: var(--kt-ok); } .kt-chip--warn { color: var(--kt-warn); border-color: var(--kt-warn); } .kt-chip--bad { color: var(--kt-bad); border-color: var(--kt-bad); }
+.kt-progress { height: 8px; border-radius: var(--kt-r-pill); background: var(--kt-edge-soft); overflow: hidden; }
+.kt-progress > i { display: block; height: 100%; background: var(--kt-grad-primary); border-radius: inherit; }
+
+/* Ficha de programa: el color del programa va en --kt-prog (p. ej. style="--kt-prog:var(--kt-p-kitaudio)") */
+.kt-prog { --kt-prog: var(--kt-cyan); display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: var(--kt-r-md);
+  border: 1px solid color-mix(in srgb, var(--kt-prog) 55%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--kt-prog) 18%, var(--kt-bg)), var(--kt-bg)); color: var(--kt-fg); }
+.kt-prog__icon { width: 36px; height: 36px; border-radius: var(--kt-r-md); display: grid; place-items: center; background: color-mix(in srgb, var(--kt-prog) 30%, transparent); color: var(--kt-prog); }
+
+/* Marca: la K sola para tamaños pequeños, la mascota para grandes (ver el sistema de diseño) */
+.kt-logo-k { display: block; width: 32px; height: 32px; }
+.kt-emblema { display: block; width: min(280px, 100%); height: auto; aspect-ratio: 1; }
+
+/* Quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) { .kt-root *, .kt-root *::before, .kt-root *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }

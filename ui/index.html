@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KitMomentos</title>
+  <link rel="icon" type="image/svg+xml" href="kitmomentos.svg">
+  <link rel="stylesheet" href="kitora-estilo.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-kt-modo="taller">
+  <header>
+    <h1><img src="kitmomentos.svg" alt="" width="32" height="32"> KitMomentos <span class="free" data-i="free">Gratis</span></h1>
+    <p class="sub" data-i="sub"></p>
+    <button id="lang" class="btn" type="button">EN</button>
+  </header>
+
+  <section class="card" id="add">
+    <button id="addFolder" class="btn btn-primary" type="button" data-i="addFolder"></button>
+    <button id="addFiles" class="btn" type="button" data-i="addFiles"></button>
+    <span class="hint" data-i="dropHint"></span>
+  </section>
+
+  <section class="card warn" id="slow" hidden>
+    <strong data-i="slowTitle"></strong> <span data-i="slowText"></span>
+    <button id="pause" class="btn" type="button"></button> <button id="retry" class="btn" type="button" data-i="retry" hidden></button>
+    <div class="bar"><i id="bar"></i></div>
+    <div id="now" class="now"></div>
+    <div id="live" class="live" aria-live="polite"></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="search" data-i="tabSearch"></button>
+    <button class="tab" data-tab="topic" data-i="tabTopic"></button>
+    <button class="tab" data-tab="lib" data-i="tabLib"></button>
+  </nav>
+
+  <main>
+    <div id="p-search" class="panel">
+      <input id="q" type="search" autocomplete="off" data-ph="searchPh">
+      <div id="results"></div>
+    </div>
+    <div id="p-topic" class="panel" hidden>
+      <p class="hint" data-i="topicHint"></p>
+      <input id="tq" type="search" autocomplete="off" data-ph="topicPh">
+      <button id="tgo" class="btn btn-primary" type="button" data-i="topicGo"></button>
+      <div id="tres"></div>
+    </div>
+    <div id="p-lib" class="panel" hidden><div id="libList"></div></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
